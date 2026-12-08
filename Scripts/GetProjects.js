@@ -17,10 +17,14 @@ function updateHTML(configData) {
   document.querySelector("#pfLinkedIn").href = configData.Contact.LinkedIn;
   document.querySelector("#pfGitHub").href = configData.Contact.GitHub;
   
-  for (let n = 1; n <= 5; n++) {
+  for (let n = 1; n <= 6; n++) {
     const proj = configData["Project" + n];
     if (proj && proj.Title) {
-      document.querySelector("#pfProject" + n + "Img").src = "Content/".concat(proj.MainImage);
+      if (proj.MainImage) {
+        document.querySelector("#pfProject" + n + "Img").src = "Content/".concat(proj.MainImage);
+      } else {
+        document.querySelector("#pfProject" + n + "Img").style.display = "none";
+      }
       document.querySelector("#pfProject" + n + "Title").innerHTML = proj.Title;
       document.querySelector("#pfProject" + n + "Desc").innerHTML = proj.Desc;
       document.querySelector("#pfProject" + n + "Repo").href = proj.GitHubRepo;
@@ -77,7 +81,7 @@ function showImages(n) {
   slides[slideIdx - 1].style.display = "block";
 }
 
-for (let n = 1; n <= 5; n++) {
+for (let n = 1; n <= 6; n++) {
   document.querySelector("#openProject" + n).onclick = () => {
     const proj = configData["Project" + n];
     if (proj.Video) {
